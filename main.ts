@@ -4,8 +4,10 @@
 // whose `amount` field is an integer JSON number.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
-const dir = readdirSync('/input', { withFileTypes: true }).find(d => d.isFile())?.name ?? '';
-const buf = readFileSync('/input/' + dir);
+const inDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const dir = readdirSync(inDir, { withFileTypes: true }).find(d => d.isFile())?.name ?? '';
+const buf = readFileSync(inDir + '/' + dir);
 const n = buf.length;
 let sum = 0n;
 let count = 0;
@@ -101,4 +103,4 @@ if (st !== BEFORE) {
   if (st === NUM && isNum && intOK && wantAmt) { amtVal = neg ? -mag : mag; amtLine = true; }
   closeLine();
 }
-writeFileSync('/output/' + dir, sum.toString() + ' ' + count + '\n');
+writeFileSync(outDir + '/' + dir, sum.toString() + ' ' + count + '\n');
