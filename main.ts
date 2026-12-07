@@ -103,4 +103,5 @@ if (st !== BEFORE) {
   if (st === NUM && isNum && intOK && wantAmt) { amtVal = neg ? -mag : mag; amtLine = true; }
   closeLine();
 }
-writeFileSync(outDir + '/' + dir, sum.toString() + ' ' + count + '\n');
+const outName = dir.replace(/\.in$/, '.out');
+writeFileSync(outDir + '/' + outName, sum.toString() + ' ' + count + '\n');
