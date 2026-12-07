@@ -4,7 +4,7 @@
 // whose `amount` field is an integer JSON number.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
-const dir = readdirSync('/input', { withFileTypes: true }).filter(d => d.isFile())[0]?.name ?? '';
+const dir = readdirSync('/input', { withFileTypes: true }).find(d => d.isFile())?.name ?? '';
 const buf = readFileSync('/input/' + dir);
 const n = buf.length;
 let sum = 0n;
