@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // JSON Lines Sum Sprint: strict byte-scanning parser, exact BigInt sum.
 // Reads /input/<id>.in, writes /output/<id>.out: "<sum> <count>" of lines
 // whose `amount` field is an integer JSON number.
